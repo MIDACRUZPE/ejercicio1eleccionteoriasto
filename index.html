@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1: Elección de la teoría | InnovaLogística S.A.S.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="bg-blue-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">Teoría de las Organizaciones</span>
+                <h1 class="text-2xl font-bold text-white mt-1">Quirófano Gerencial: InnovaLogística S.A.S.</h1>
+            </div>
+            <!-- Botones de Gestión de Sesión (JSON y Vista Previa) -->
+            <div class="flex flex-wrap items-center gap-3">
+                <button onclick="descargarJSON()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-medium px-4 py-2 rounded-lg transition border border-slate-600 flex items-center gap-2 cursor-pointer">
+                    📥 Descargar JSON
+                </button>
+                <label class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-medium px-4 py-2 rounded-lg transition border border-slate-600 flex items-center gap-2 cursor-pointer">
+                    📤 Cargar JSON
+                    <input type="file" id="inputCargarJSON" accept=".json" onchange="cargarJSON(event)" class="hidden">
+                </label>
+                <button onclick="abrirVistaPrevia()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-5 py-2 rounded-lg transition shadow-lg flex items-center gap-2 cursor-pointer">
+                    👁️ Vista Previa y PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full space-y-8">
+
+        <!-- Ficha de Identificación -->
+        <section class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
+            <h2 class="text-lg font-semibold text-blue-400 mb-4 flex items-center gap-2">
+                🏷️ Identificación del Equipo Consultor
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Nombres de Integrantes</label>
+                    <input type="text" id="inputIntegrantes" placeholder="Ej. Ana Pérez, Carlos Gómez" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-blue-500" oninput="guardarLocal()">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Materia / Grupo</label>
+                    <input type="text" id="inputMateria" placeholder="Ej. Teoría de las Organizaciones - Grupo 01" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-blue-500" oninput="guardarLocal()">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Ejercicio / Módulo</label>
+                    <input type="text" id="inputEjercicio" value="InnovaLogística S.A.S. - Quirófano Gerencial" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-blue-500" oninput="guardarLocal()">
+                </div>
+            </div>
+        </section>
+
+        <!-- Paso 1: Bienvenida al Quirófano Gerencial (Contexto) -->
+        <section class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl space-y-6">
+            <div class="border-b border-slate-700 pb-4">
+                <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">Paso 1</span>
+                <h3 class="text-xl font-bold text-white">El Paciente: Contexto e Insumos de InnovaLogística S.A.S.</h3>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-700/60 p-4 rounded-xl text-slate-300 text-sm leading-relaxed italic">
+                "Bienvenidos, consultores. Hoy entran a InnovaLogística S.A.S., una PyME colombiana de última milla con 45 colaboradores y un crecimiento del 30% anual que está al borde del colapso. Su misión en equipo es diagnosticar la falla real y prescribir la intervención adecuada antes de que la competencia los borre del mercado."
+            </div>
+            
+            <!-- Historia y Personajes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-4 text-sm text-slate-300">
+                    <h4 class="font-semibold text-white border-l-4 border-blue-500 pl-3">Escenario y Conflicto</h4>
+                    <p>InnovaLogística S.A.S. es una PyME colombiana dedicada a la distribución de última milla para comercio electrónico, ubicada en Bogotá. Cuenta con 45 colaboradores y ha venido presentando un crecimiento acelerado del 30% anual. Sin embargo, este crecimiento ha traído graves dolores de cabeza operativos y humanos.</p>
+                    <p>Durante el último mes, el tiempo de entrega de paquetes se incrementó un 25% y las renuncias en el personal operativo aumentaron drásticamente.</p>
+                </div>
+                <div class="space-y-3 bg-slate-900/40 p-4 rounded-xl border border-slate-700/50">
+                    <h4 class="font-semibold text-white text-sm">Personajes Claves</h4>
+                    <ul class="text-xs space-y-2 text-slate-300">
+                        <li><strong class="text-blue-400">Don Humberto Gaviria:</strong> Fundador y Gerente General. Ingeniero industrial tradicional. Cree que los problemas se solucionan con más control, supervisión estricta y órdenes directas bajo lema de que el dinero es la única motivación.</li>
+                        <li><strong class="text-blue-400">Camila Torres:</strong> Jefa de Operaciones y Talento Humano. Psicóloga organizacional. Nota alta rotación, apatía y desconexión. Defiende que el éxito depende del clima laboral y la participación humana.</li>
+                        <li><strong class="text-blue-400">Andrés Vega:</strong> Líder de Tecnología y Datos. Ingeniero enfocado en sistemas adaptativos. Intenta introducir automatización y alertas en tiempo real, chocando con la resistencia de los mandos medios.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Variables de Contexto / Datos Clave -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 text-center">
+                    <span class="block text-2xl font-bold text-blue-400">1,200</span>
+                    <span class="text-xs text-slate-400">Paquetes diarios</span>
+                </div>
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 text-center">
+                    <span class="block text-2xl font-bold text-amber-400">18%</span>
+                    <span class="text-xs text-slate-400">Rotación mensual</span>
+                </div>
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 text-center">
+                    <span class="block text-2xl font-bold text-red-400">48/100</span>
+                    <span class="text-xs text-slate-400">Clima organizacional</span>
+                </div>
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 text-center">
+                    <span class="block text-2xl font-bold text-purple-400">15%</span>
+                    <span class="text-xs text-slate-400">Sobrecostos operativos</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paso 2: La Caja de Herramientas Teóricas -->
+        <section class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl space-y-6">
+            <div class="border-b border-slate-700 pb-4">
+                <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">Paso 2</span>
+                <h3 class="text-xl font-bold text-white">La Caja de Herramientas Teóricas (Marco Conceptual Base)</h3>
+            </div>
+            <p class="text-slate-300 text-sm">"Antes de intervenir, repasen los conceptos centrales de la administración explicados de forma sencilla y directa. Estos serán sus lentes analíticos para resolver el caso:"</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                    <h4 class="font-semibold text-blue-400 text-sm">1. Teorías Clásicas (Enfoque en la Tarea y Estructura)</h4>
+                    <p class="text-xs text-slate-300"><strong class="text-white">Administración Científica (Taylor):</strong> Se enfoca en cómo el obrero ejecuta su trabajo diario. Propone medir tiempos, movimientos y dividir las tareas paso a paso, asumiendo que al trabajador solo le importa el dinero (<em class="text-blue-300">homo economicus</em>).</p>
+                    <p class="text-xs text-slate-300"><strong class="text-white">Teoría Clásica (Fayol):</strong> Mira a la empresa como un todo ordenado. Define las funciones básicas y el proceso administrativo (planear, organizar, dirigir, coordinar y controlar), destacando la disciplina y la cadena de mando.</p>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                    <h4 class="font-semibold text-blue-400 text-sm">2. Teorías Humanistas (Enfoque en las Personas y el Comportamiento)</h4>
+                    <p class="text-xs text-slate-300"><strong class="text-white">Relaciones Humanas (Mayo):</strong> Demuestra que la producción no solo depende de máquinas o salarios, sino de la integración social y el afecto en grupo (<em class="text-blue-300">homo socialis</em>), valorando la red de amigos dentro del trabajo.</p>
+                    <p class="text-xs text-slate-300"><strong class="text-white">Teoría del Comportamiento (Maslow y Herzberg):</strong> Analiza qué motiva realmente a las personas (necesidades básicas, reconocimiento, factores motivacionales) y contrasta jefes autoritarios (<em class="text-blue-300">Teoría X</em>) con líderes participativos (<em class="text-blue-300">Teoría Y</em>).</p>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                    <h4 class="font-semibold text-blue-400 text-sm">3. Teorías de Sistemas y Contingencia (Ambiente e Interdependencia)</h4>
+                    <p class="text-xs text-slate-300"><strong class="text-white">Teoría General de Sistemas (Bertalanffy):</strong> Entiende a la empresa como un organismo vivo que necesita relacionarse con su entorno (clientes, mercado) para nutrirse y evitar el desgaste total (<em class="text-blue-300">entropía</em>).</p>
+                    <p class="text-xs text-slate-300"><strong class="text-white">Teoría Situacional:</strong> Enseña que no existe una única receta perfecta para administrar; todo depende de las circunstancias externas y la tecnología (<em class="text-blue-300">lógica "si... entonces"</em>).</p>
+                </div>
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                    <h4 class="font-semibold text-blue-400 text-sm">4. Teorías de Complejidad y Caos (Indeterminismo y Autoorganización)</h4>
+                    <p class="text-xs text-slate-300"><strong class="text-white">Sistemas Complejos Adaptativos:</strong> Las empresas modernas funcionan como ecosistemas vivos que se adaptan y autoorganizan frente a sorpresas imprevistas.</p>
+                    <p class="text-xs text-slate-300"><strong class="text-white">Las "5 F" de Kanter:</strong> Parámetros modernos que exigen que las empresas sean veloces (<em class="text-blue-300">Fast</em>), enfocadas (<em class="text-blue-300">Focused</em>), flexibles, amigables (<em class="text-blue-300">Friendly</em>) y divertidas (<em class="text-blue-300">Fun</em>).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paso 3: El Quirófano (Matriz de Intervención por Equipos) -->
+        <section class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl space-y-6">
+            <div class="border-b border-slate-700 pb-4">
+                <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">Paso 3</span>
+                <h3 class="text-xl font-bold text-white">El Quirófano: Matriz de Intervención por Equipos</h3>
+            </div>
+            <p class="text-slate-300 text-sm">"Utilizando los conceptos anteriores, completen en equipo la siguiente matriz analizando el conflicto entre Don Humberto, Camila y Andrés:"</p>
+
+            <div class="space-y-6">
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                    <label class="block font-semibold text-white text-sm">
+                        1. Enfoque Clásico: ¿Qué diagnóstico hacen Taylor y Fayol de la visión de Don Humberto? ¿Cuál es la acción prioritaria (proceso/estructura)?
+                    </label>
+                    <textarea id="campoClasico" rows="4" placeholder="Redacten aquí su análisis desde Taylor y Fayol..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 focus:outline-none focus:border-blue-500" oninput="guardarLocal()"></textarea>
+                </div>
+
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                    <label class="block font-semibold text-white text-sm">
+                        2. Enfoque Humanista: ¿Cómo explica Mayo y Maslow la postura de Camila frente al clima crítico (48/100)? ¿Qué receta humana aplican?
+                    </label>
+                    <textarea id="campoHumanista" rows="4" placeholder="Redacten aquí su análisis desde Mayo, Maslow y Herzberg..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 focus:outline-none focus:border-blue-500" oninput="guardarLocal()"></textarea>
+                </div>
+
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                    <label class="block font-semibold text-white text-sm">
+                        3. Enfoque de Sistemas y Contingencia: ¿Cómo interpreta Bertalanffy la incapacidad de la empresa para interactuar con su entorno y evitar la entropía?
+                    </label>
+                    <textarea id="campoSistemico" rows="4" placeholder="Redacten aquí su análisis desde Bertalanffy y la contingencia..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 focus:outline-none focus:border-blue-500" oninput="guardarLocal()"></textarea>
+                </div>
+
+                <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                    <label class="block font-semibold text-white text-sm">
+                        4. Enfoque de Complejidad y Caos: ¿De qué manera las "5 F" de Kanter y los sistemas adaptativos respaldan la propuesta de agilidad de Andrés?
+                    </label>
+                    <textarea id="campoComplejidad" rows="4" placeholder="Redacten aquí su análisis desde Kanter y la complejidad..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 focus:outline-none focus:border-blue-500" oninput="guardarLocal()"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paso 4: La Elección Estratégica (Modificado) -->
+        <section class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+            <div class="border-b border-slate-700 pb-4">
+                <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">Paso 4</span>
+                <h3 class="text-xl font-bold text-white">La Elección Estratégica para su Proyecto de Aula</h3>
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed">
+                Ahora que hemos analizado de manera general las diferentes teorías y comprendido cómo cada perspectiva aborda problemáticas organizacionales particulares, los invito a pensar en sus respectivos <strong>proyectos de aula</strong>. A continuación, seleccionen la teoría que consideren más adecuada para analizar la empresa objeto de estudio de su proyecto, y argumenten detalladamente por qué se decantan por ella y por qué razón descartarían la implementación de las demás.
+            </p>
+            <div class="bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3">
+                <label class="block font-semibold text-white text-sm">
+                    Selección y Argumentación de la Teoría Rector (Proyecto de Aula):
+                </label>
+                <textarea id="campoEleccion" rows="5" placeholder="Escriban la justificación de su teoría rector seleccionada para el proyecto de aula y el criterio de exclusión de las demás..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 focus:outline-none focus:border-blue-500" oninput="guardarLocal()"></textarea>
+            </div>
+        </section>
+
+        <!-- Paso 5: Criterios de Éxito (Rúbrica de Evaluación) -->
+        <section class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+            <div class="border-b border-slate-700 pb-4">
+                <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">Paso 5</span>
+                <h3 class="text-xl font-bold text-white">Criterios de Éxito (Rúbrica de Autoevaluación y Entrega)</h3>
+            </div>
+            <p class="text-slate-300 text-sm">Transparencia total de los parámetros de calificación académica:</p>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-900 text-slate-200 border-b border-slate-700">
+                            <th class="p-3">Criterio</th>
+                            <th class="p-3">Excelente (4.5 - 5.0)</th>
+                            <th class="p-3">Bueno (4.0 - 4.4)</th>
+                            <th class="p-3">Regular (3.0 - 3.9)</th>
+                            <th class="p-3">Bajo (1.0 - 2.9)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-700 text-slate-300">
+                        <tr>
+                            <td class="p-3 font-semibold text-white">1. Teorías Clásicas (Taylor y Fayol)</td>
+                            <td class="p-3">Contrasta de forma magistral la visión de Don Humberto usando conceptos exactos de ORT, Fayolismo y homo economicus, identificando sus límites operativos.</td>
+                            <td class="p-3">Explica las teorías clásicas presentes en el caso, aunque con menor profundidad en el análisis de su impacto real.</td>
+                            <td class="p-3">Menciona los conceptos clásicos de forma aislada sin conectarlos directamente con las decisiones de Don Humberto.</td>
+                            <td class="p-3">Omite o confunde por completo los postulados de la administración científica y clásica.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">2. Teorías Humanistas y del Comportamiento</td>
+                            <td class="p-3">Analiza con rigor el conflicto humano utilizando la teoría de Mayo, Maslow y Herzberg (factores higiénicos vs. motivacionales) para justificar la postura de Camila.</td>
+                            <td class="p-3">Reconoce el factor humano y las necesidades de los trabajadores, vinculándolos correctamente con la teoría de relaciones humanas.</td>
+                            <td class="p-3">Toca superficialmente el aspecto del clima laboral sin profundizar en los constructos teóricos del comportamiento organizacional.</td>
+                            <td class="p-3">Ignora por completo la dimensión humana y psicológica de los colaboradores en la PyME.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">3. Visión Sistémica y Contingencial</td>
+                            <td class="p-3">Evalúa a la empresa como un sistema abierto (Bertalanffy) y analiza con precisión las variables contingentes del entorno que afectan la operación.</td>
+                            <td class="p-3">Comprende que la empresa se relaciona con el entorno, pero falla al aplicar la lógica condicional de la teoría de la contingencia.</td>
+                            <td class="p-3">Presenta una visión estática de la organización, tratándola como un sistema cerrado sin intercambio con el medio.</td>
+                            <td class="p-3">No evidencia comprensión de la Teoría General de Sistemas ni del enfoque situacional.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">4. Complejidad y Parámetros Modernos (Kanter)</td>
+                            <td class="p-3">Propone soluciones alineadas con los sistemas complejos adaptativos y las "5 F" de Kanter (velocidad, flexibilidad, enfoque), dialogando con la incertidumbre.</td>
+                            <td class="p-3">Intenta integrar elementos de agilidad y modernidad, aunque la conexión con las teorías de la complejidad resulta limitada.</td>
+                            <td class="p-3">Describe medidas modernas genéricas sin fundamentarlas en los parámetros de la complejidad o la administración actual.</td>
+                            <td class="p-3">Desconoce los paradigmas modernos de la administración y la gestión en entornos de alta incertidumbre.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-white">5. Coherencia, Estructura y Rigor</td>
+                            <td class="p-3">El entregable es impecable, responde a todos los puntos solicitados con una argumentación crítica sólida, formal y propia de pregrado.</td>
+                            <td class="p-3">El informe es claro y estructurado, aunque presenta vacíos menores en la profundidad de alguno de los puntos exigidos.</td>
+                            <td class="p-3">El documento carece de estructura lógica adecuada, omitiendo puntos clave del desafío o respondiéndolos a medias.</td>
+                            <td class="p-3">El informe está incompleto, desorganizado o no cumple con los mínimos académicos esperados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Botón Inferior para Vista Previa -->
+        <div class="flex justify-center pt-4 pb-12">
+            <button onclick="abrirVistaPrevia()" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-3 rounded-xl transition shadow-xl text-base flex items-center gap-3 cursor-pointer">
+                👁️ Generar Vista Previa y Exportar PDF
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 border-t border-slate-700 py-6 text-center text-xs text-slate-400">
+        <p>Centro de Liderazgo 360 | Politécnico Grancolombiano - Quirófano Gerencial Autodidáctico</p>
+    </footer>
+
+    <script>
+        const STORAGE_KEY = "quirofano_innova_logistica_data";
+
+        function guardarLocal() {
+            const data = {
+                integrantes: document.getElementById('inputIntegrantes').value,
+                materia: document.getElementById('inputMateria').value,
+                ejercicio: document.getElementById('inputEjercicio').value,
+                clasico: document.getElementById('campoClasico').value,
+                humanista: document.getElementById('campoHumanista').value,
+                sistemico: document.getElementById('campoSistemico').value,
+                complejidad: document.getElementById('campoComplejidad').value,
+                eleccion: document.getElementById('campoEleccion').value
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function cargarLocal() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    document.getElementById('inputIntegrantes').value = data.integrantes || '';
+                    document.getElementById('inputMateria').value = data.materia || '';
+                    document.getElementById('inputEjercicio').value = data.ejercicio || '';
+                    document.getElementById('campoClasico').value = data.clasico || '';
+                    document.getElementById('campoHumanista').value = data.humanista || '';
+                    document.getElementById('campoSistemico').value = data.sistemico || '';
+                    document.getElementById('campoComplejidad').value = data.complejidad || '';
+                    document.getElementById('campoEleccion').value = data.eleccion || '';
+                } catch (e) {
+                    console.error("Error al cargar localStorage", e);
+                }
+            }
+        }
+
+        function descargarJSON() {
+            guardarLocal();
+            const data = localStorage.getItem(STORAGE_KEY);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'respuestas_innova_logistica.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function cargarJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                    cargarLocal();
+                    
+                    const modal = document.createElement('div');
+                    modal.className = 'fixed inset-0 bg-black/60 flex items-center justify-center z-50';
+                    modal.innerHTML = `
+                        <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl max-w-sm text-center space-y-4 shadow-2xl">
+                            <h3 class="text-white font-semibold text-lg">¡Sesión Cargada!</h3>
+                            <p class="text-xs text-slate-300">Los datos del archivo JSON se han restaurado correctamente.</p>
+                            <button onclick="this.closest('.fixed').remove()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs px-4 py-2 rounded-xl font-semibold cursor-pointer">Aceptar</button>
+                        </div>
+                    `;
+                    document.body.appendChild(modal);
+                } catch (err) {
+                    const modal = document.createElement('div');
+                    modal.className = 'fixed inset-0 bg-black/60 flex items-center justify-center z-50';
+                    modal.innerHTML = `
+                        <div class="bg-slate-800 border border-red-700 p-6 rounded-2xl max-w-sm text-center space-y-4 shadow-2xl">
+                            <h3 class="text-red-400 font-semibold text-lg">Error de Carga</h3>
+                            <p class="text-xs text-slate-300">El archivo JSON seleccionado no es válido o está corrupto.</p>
+                            <button onclick="this.closest('.fixed').remove()" class="bg-red-600 hover:bg-red-500 text-white text-xs px-4 py-2 rounded-xl font-semibold cursor-pointer">Cerrar</button>
+                        </div>
+                    `;
+                    document.body.appendChild(modal);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function abrirVistaPrevia() {
+            guardarLocal();
+            const data = {
+                integrantes: document.getElementById('inputIntegrantes').value || 'No especificado',
+                materia: document.getElementById('inputMateria').value || 'No especificado',
+                ejercicio: document.getElementById('inputEjercicio').value || 'No especificado',
+                clasico: document.getElementById('campoClasico').value || 'Sin respuesta',
+                humanista: document.getElementById('campoHumanista').value || 'Sin respuesta',
+                sistemico: document.getElementById('campoSistemico').value || 'Sin respuesta',
+                complejidad: document.getElementById('campoComplejidad').value || 'Sin respuesta',
+                eleccion: document.getElementById('campoEleccion').value || 'Sin respuesta'
+            };
+
+            const ventana = window.open('', '_blank');
+            ventana.document.write(`
+                <!DOCTYPE html>
+                <html lang="es">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Informe Diagnóstico - InnovaLogística S.A.S.</title>
+                    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"><\/script>
+                </head>
+                <body class="bg-slate-900 text-slate-100 p-8">
+                    <div id="pdfContent" class="max-w-4xl mx-auto bg-slate-800 border border-slate-700 rounded-2xl p-8 shadow-2xl space-y-6">
+                        <div class="border-b border-slate-700 pb-4 flex justify-between items-start">
+                            <div>
+                                <span class="bg-blue-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full uppercase">Informe Diagnóstico</span>
+                                <h1 class="text-2xl font-bold text-white mt-2">InnovaLogística S.A.S. - Quirófano Gerencial</h1>
+                            </div>
+                            <div class="text-right text-xs text-slate-400">
+                                <p><strong>Materia:</strong> ${data.materia}</p>
+                                <p><strong>Ejercicio:</strong> ${data.ejercicio}</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h2 class="text-sm font-semibold text-blue-400 uppercase tracking-wider">Integrantes del Equipo</h2>
+                            <p class="text-base text-white font-medium mt-1">${data.integrantes}</p>
+                        </div>
+
+                        <div class="space-y-4 pt-2">
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h3 class="text-xs font-bold text-blue-400 uppercase">1. Enfoque Clásico (Taylor y Fayol)</h3>
+                                <p class="text-sm text-slate-200 mt-1 whitespace-pre-wrap">${data.clasico}</p>
+                            </div>
+
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h3 class="text-xs font-bold text-blue-400 uppercase">2. Enfoque Humanista (Mayo, Maslow, Herzberg)</h3>
+                                <p class="text-sm text-slate-200 mt-1 whitespace-pre-wrap">${data.humanista}</p>
+                            </div>
+
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h3 class="text-xs font-bold text-blue-400 uppercase">3. Visión Sistémica y Contingencial (Bertalanffy)</h3>
+                                <p class="text-sm text-slate-200 mt-1 whitespace-pre-wrap">${data.sistemico}</p>
+                            </div>
+
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h3 class="text-xs font-bold text-blue-400 uppercase">4. Complejidad y Parámetros Modernos (Kanter)</h3>
+                                <p class="text-sm text-slate-200 mt-1 whitespace-pre-wrap">${data.complejidad}</p>
+                            </div>
+
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h3 class="text-xs font-bold text-blue-400 uppercase">5. Elección Estratégica (Teoría Rector para el Proyecto de Aula)</h3>
+                                <p class="text-sm text-slate-200 mt-1 whitespace-pre-wrap">${data.eleccion}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="max-w-4xl mx-auto mt-6 flex justify-center gap-4">
+                        <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition shadow-lg cursor-pointer">
+                            🖨️ Imprimir / Guardar PDF (Navegador)
+                        </button>
+                        <button onclick="window.close()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-medium px-6 py-2.5 rounded-xl transition cursor-pointer">
+                            Cerrar Vista Previa
+                        </button>
+                    </div>
+                </body>
+                </html>
+            `);
+            ventana.document.close();
+        }
+
+        window.onload = cargarLocal;
+    </script>
+</body>
+</html>
